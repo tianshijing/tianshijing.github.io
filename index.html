@@ -54,7 +54,7 @@
 
             gtag('config', 'UA-22940424-1');
         </script>
-        <link href="assets/css/minimal-design.css?v=20261022-hant-name" rel="stylesheet">
+        <link href="assets/css/minimal-design.css?v=20261101-worldatlas-news" rel="stylesheet">
     </head>
 
     <body>
@@ -135,8 +135,9 @@
                         <!-- Profile Image -->
                         <div class="col-lg-4 mb-5 mb-lg-0">
                             <div class="profile-image-container">
-                                <div class="profile-image-wrapper">
-                                    <img src="assets/img/images/avatar.jpg" alt="Juanxi Tian" class="profile-image">
+                                <div class="profile-image-wrapper" data-photo-proximity="72">
+                                    <img src="assets/img/images/avatar-portrait.png" alt="Juanxi Tian" class="profile-image" decoding="async">
+                                    <img src="assets/img/images/avatar.jpg" alt="" aria-hidden="true" class="profile-image profile-image--alternate" decoding="async">
                                     <div class="profile-image-overlay">
                                         <div class="profile-status">
                                             <i class="fas fa-circle text-success"></i>
@@ -443,6 +444,20 @@
                     <div class="row justify-content-center">
                         <div class="col-lg-10">
                             <div class="news-container" id="latest-news-list" data-collapsed="true">
+                                <!-- News Item: October 2026 WorldAtlas Release -->
+                                <div class="news-item">
+                                    <div class="news-header news-header--static">
+                                        <div class="news-date">
+                                            <span class="date-day">Oct</span>
+                                            <span class="date-month">2026</span>
+                                        </div>
+                                        <div class="news-title">
+                                            <h5>Released <a href="https://github.com/OpenEnvision/WorldAtlas" target="_blank" rel="noopener noreferrer">WorldAtlas</a>, a unified large-scale benchmark for world generation toward world intelligence.</h5>
+                                            <span class="news-category">Open Source</span>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <!-- News Item: September 2026 Tencent Offer -->
                                 <div class="news-item">
                                     <div class="news-header" role="button" tabindex="0" aria-expanded="false" aria-controls="news-september-2026-tencent">
@@ -855,6 +870,6 @@
 
         <!-- Theme Javascripts -->
         <script src="assets/js/theme.js"></script>
-        <script src="assets/js/custom-enhancements.js?v=20260928"></script>
+        <script src="assets/js/custom-enhancements.js?v=20261101-worldatlas-news"></script>
     </body>
 </html>
