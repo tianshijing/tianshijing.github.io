@@ -110,7 +110,7 @@ a,button,summary { -webkit-tap-highlight-color: transparent; }
 .info-card:hover { box-shadow: none; transform: none; background: #fff; border-color: var(--line); }
 .info-icon { display: none; }
 .community-link, .community-link:hover { background: none; border: 0; box-shadow: none; transform: none; padding: 0; }
-.community-link-logo--featured { width: 58px; height: 58px; }
+.community-link-logo--featured { width: 128px; height: 128px; }
 .links-list a, .links-list a:hover { background: none; border: 0; border-radius: 0; padding: 4px 0; color: #595959; transform: none; box-shadow: none; }
 .links-list a::after { display: none; }
 .links-list a i { color: #595959; }
@@ -296,7 +296,11 @@ h2,h3,h4,h5 { letter-spacing: -.025em; }
 .contact-info { background: #fff; padding: 24px 0 0; border-radius: 0; }
 .cooperation-showcase, .cooperation-marquee { background: #fff; border-radius: 0; box-shadow: none; }
 .cooperation-showcase { padding: 24px 0 0; }
+.cooperation-title { margin-bottom: 0.35rem; }
 .cooperation-logo-link { flex: 0 0 110px; }
+.cooperation-group { justify-content: center; padding-right: 0; }
+.cooperation-group .cooperation-logo-link { flex: 0 0 auto; min-height: 160px; padding: 20px 40px; }
+.cooperation-group .cooperation-logo--featured { width: 128px; height: 128px; max-width: none; }
 .cta-card { border: 0; border-top: 1px solid var(--line); padding: 42px 0 0; text-align: left; }
 .cta-buttons { justify-content: flex-start; }
 .ntu-page-banner, .ntu-banner-title, .ntu-banner-subtitle { text-align: left; }

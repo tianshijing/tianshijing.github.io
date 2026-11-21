@@ -13,7 +13,7 @@
 .roadmap-root p { font-size: 16px; font-weight: 600; letter-spacing: -.02em; margin: 0; }
 .roadmap-root-mark { width: 7px; height: 7px; background: #df1f26; }
 .roadmap-root::after { content: ''; position: absolute; bottom: 0; left: 50%; height: 22px; width: 1px; background: #c9c9c9; }
-.roadmap-tracks { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 24px; list-style: none; padding: 0; margin: 0; }
+.roadmap-tracks { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; list-style: none; padding: 0; margin: 0; }
 .roadmap-track { position: relative; padding-top: 34px; min-width: 0; }
 .roadmap-track::before { content: ''; position: absolute; top: 0; left: -12px; right: -12px; border-top: 1px solid #c9c9c9; }
 .roadmap-track:first-child::before { left: 50%; }
