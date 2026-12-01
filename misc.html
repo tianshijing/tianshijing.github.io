@@ -15,7 +15,7 @@
         <meta name="twitter:title" content="Misc | Juanxi Tian">
         <meta name="twitter:description" content="A few interests beyond research: literature and AIGC art.">
         <meta name="twitter:image" content="https://tianshijing.github.io/assets/img/images/latentia-silence.jpg">
-        <meta name="theme-color" content="#ffffff">
+        <meta name="theme-color" content="#0c0c0c">
         <title>Misc | Juanxi Tian</title>
         <link rel="icon" type="image/svg+xml" href="assets/img/favicons/ntu-crest.svg">
         <link rel="apple-touch-icon" href="assets/img/favicons/ntu-crest.svg">
@@ -24,9 +24,11 @@
         <link href="assets/css/theme.css" rel="stylesheet">
         <link href="assets/css/custom-enhancements.css" rel="stylesheet">
         <link href="assets/css/minimal-design.css?v=20261022-hant-name" rel="stylesheet">
-        <link href="assets/css/misc.css?v=20261022-hant" rel="stylesheet">
+        <link href="assets/css/misc.css?v=20261201-running" rel="stylesheet">
+        <link href="assets/css/cinema.css?v=20261201-map" rel="stylesheet">
+        <link href="assets/css/cinema-interior.css?v=20261201" rel="stylesheet">
     </head>
-    <body>
+    <body class="cinema-site cinema-interior cinema-misc">
         <a href="#main-content" class="skip-to-main">Skip to main content</a>
         <header class="site-header">
  <div class="container site-header-inner">
@@ -45,27 +47,35 @@
     <a href="https://tianshijing.github.io/ScalingOpt/index.html" target="_blank" rel="noopener noreferrer">ScalingOpt</a>
     <a href="https://openenvision.github.io/BlogrXiv/site/index.html" target="_blank" rel="noopener noreferrer">BlogrXiv</a>
     <a href="https://openenvision.github.io/ScholarTube/" target="_blank" rel="noopener noreferrer">ScholarTube</a>
+    <a href="https://openenvision.org/GameMap/" target="_blank" rel="noopener noreferrer">GameMap</a>
    </div></details>
   </nav>
  </div>
 </header>
 
         <main id="main-content" class="misc-main">
-            <div class="container">
-                <header class="misc-intro">
-                    <h1>Misc<span aria-hidden="true">.</span></h1>
-                    <p>A few interests beyond research.</p>
+            <header class="cinema-chapter">
+                <img class="cinema-chapter-image" src="assets/img/images/latentia-silence.jpg" width="1923" height="818" alt="" fetchpriority="high" decoding="async">
+                <div class="cinema-chapter-shade" aria-hidden="true"></div>
+                <div class="cinema-grain" aria-hidden="true"></div>
+                <div class="container cinema-chapter-content">
+                    <h1>Misc</h1>
+                    <p class="cinema-chapter-subtitle">A few interests beyond research.</p>
                     <nav class="misc-jump-links" aria-label="Interests on this page">
-                        <a href="#literature">Literature <span aria-hidden="true">↓</span></a>
-                        <a href="#aigc-art">AIGC Art <span aria-hidden="true">↓</span></a>
+                        <a href="#literature">Literature</a>
+                        <a href="#aigc-art">AIGC Art</a>
+                        <a href="#run">Run</a>
                     </nav>
-                </header>
+                </div>
+                <div class="container cinema-chapter-credit">The shape of silence &middot; OpenEnvision / Latentia Studio</div>
+            </header>
+            <div class="container">
 
                 <section id="literature" class="misc-section misc-literature" aria-labelledby="literature-title">
-                    <h2 id="literature-title">Literature</h2>
+                    <h2 id="literature-title" data-cinema-reveal>Literature</h2>
                     <p class="misc-section-lead">I enjoy literature, especially the work of these three writers.</p>
                     <ul class="misc-writers" aria-label="My favorite writers">
-                        <li>
+                        <li data-cinema-reveal>
                             <a class="misc-writer-portrait" href="https://nimg.ws.126.net/?url=http%3A%2F%2Fdingyue.ws.126.net%2F2025%2F0531%2Fddfc38fdj00sx3o3o000od000hs00mmg.jpg&amp;thumbnail=660x2147483647&amp;quality=80&amp;type=jpg" target="_blank" rel="noopener noreferrer" aria-label="Photo source: Yukio Mishima (opens in a new tab)" title="Yukio Mishima">
                                 <img src="assets/img/writers/yukio-mishima.jpg?v=20261022-selected" alt="Portrait of Yukio Mishima, 三島由紀夫" width="640" height="814" loading="lazy" decoding="async">
                             </a>
@@ -74,7 +84,7 @@
                                 <p>Yukio Mishima</p>
                             </div>
                         </li>
-                        <li>
+                        <li data-cinema-reveal>
                             <a class="misc-writer-portrait" href="https://img0.baidu.com/it/u=2745548463,2659390377&amp;fm=253&amp;fmt=auto&amp;app=138&amp;f=JPEG?w=500&amp;h=656" target="_blank" rel="noopener noreferrer" aria-label="Photo source: Yasunari Kawabata (opens in a new tab)" title="Yasunari Kawabata">
                                 <img src="assets/img/writers/yasunari-kawabata.jpg?v=20261022-selected" alt="Portrait of Yasunari Kawabata, 川端康成" width="500" height="656" loading="lazy" decoding="async">
                             </a>
@@ -83,7 +93,7 @@
                                 <p>Yasunari Kawabata</p>
                             </div>
                         </li>
-                        <li>
+                        <li data-cinema-reveal>
                             <a class="misc-writer-portrait" href="https://commons.wikimedia.org/wiki/File:LuXun1930.jpg" target="_blank" rel="noopener noreferrer" aria-label="Photo source: Lu Xun (opens in a new tab)" title="Unknown photographer, 1930 · Wikimedia Commons">
                                 <img src="assets/img/writers/lu-xun.jpg" alt="Portrait of Lu Xun, 魯迅" width="474" height="564" loading="lazy" decoding="async">
                             </a>
@@ -100,7 +110,7 @@
                         <h2 id="aigc-title">AIGC Art</h2>
                         <p class="misc-section-lead">I’m also passionate about AIGC art.</p>
                     </div>
-                    <article class="misc-latentia" aria-labelledby="latentia-title">
+                    <article class="misc-latentia" data-cinema-reveal aria-labelledby="latentia-title">
                         <!-- Published Latentia artwork: https://github.com/OpenEnvision/Latentia/blob/main/assets/silence.jpg -->
                         <figure class="misc-artwork">
                             <a class="misc-artwork-link" href="https://openenvision.org/Latentia/" target="_blank" rel="noopener noreferrer" aria-label="Explore Latentia (opens in a new tab)">
@@ -113,9 +123,29 @@
                             <p class="misc-latentia-tagline">Where images wait to be seen.</p>
                             <p class="misc-latentia-chinese" lang="zh-Hant">萬象未現之境。</p>
                             <p class="misc-latentia-description">The AIGC platform of OpenEnvision.</p>
-                            <a class="minimal-button minimal-button-primary" href="https://openenvision.org/Latentia/" target="_blank" rel="noopener noreferrer" aria-label="Explore Latentia (opens in a new tab)">Explore Latentia <span aria-hidden="true">↗</span></a>
+                            <a class="minimal-button minimal-button-primary" href="https://openenvision.org/Latentia/" target="_blank" rel="noopener noreferrer" aria-label="Explore Latentia (opens in a new tab)">Explore Latentia</a>
                         </div>
                     </article>
+                </section>
+
+                <section id="run" class="misc-section misc-run" aria-labelledby="run-title" data-cinema-reveal>
+                    <div>
+                        <h2 id="run-title">Run</h2>
+                        <p class="misc-section-lead">I’m focusing on middle- and long-distance running and working toward my first marathon in 2027.</p>
+                    </div>
+                    <div>
+                        <h3 id="run-records-title" class="misc-run-records-title">Personal bests</h3>
+                        <dl class="misc-run-records" aria-labelledby="run-records-title">
+                            <div>
+                                <dt>5 km</dt>
+                                <dd><time datetime="PT24M37S"><span aria-hidden="true">24:37</span><span class="sr-only">24 minutes 37 seconds</span></time></dd>
+                            </div>
+                            <div>
+                                <dt>10 km</dt>
+                                <dd><time datetime="PT55M42S"><span aria-hidden="true">55:42</span><span class="sr-only">55 minutes 42 seconds</span></time></dd>
+                            </div>
+                        </dl>
+                    </div>
                 </section>
             </div>
         </main>
@@ -239,5 +269,6 @@
         </footer>
 
         <script src="assets/js/custom-enhancements.js?v=20260928"></script>
+        <script src="assets/js/cinema.js?v=20261201" defer></script>
     </body>
 </html>

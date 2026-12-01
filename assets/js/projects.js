@@ -77,11 +77,10 @@
         if (!sections.length) return;
 
         function setActive() {
-            var scrollPosition = window.pageYOffset + 220;
             var activeSection = sections[0];
 
             sections.forEach(function(section) {
-                if (section.target.offsetTop <= scrollPosition) {
+                if (section.target.getBoundingClientRect().top <= 220) {
                     activeSection = section;
                 }
             });

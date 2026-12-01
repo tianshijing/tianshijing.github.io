@@ -59,6 +59,47 @@
     line-height: 1.75;
 }
 
+.misc-run {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    align-items: start;
+    gap: clamp(24px, 5vw, 72px);
+}
+
+.misc-run-records-title {
+    margin: 0 0 12px;
+    font: 500 .875rem/1.5 var(--cinema-mono, monospace);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.misc-run-records {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(10px, 1.5vw, 20px);
+    margin: 0;
+}
+
+.misc-run-records > div {
+    padding: clamp(12px, 2.5vw, 32px);
+    border: 1px solid var(--line);
+    background: var(--brand-surface-warm);
+}
+
+.misc-run-records dt {
+    margin-bottom: 12px;
+    color: var(--brand-muted);
+    font: 500 .875rem/1.5 var(--cinema-mono, monospace);
+}
+
+.misc-run-records dd {
+    margin: 0;
+    color: var(--brand-ink);
+    font: 400 clamp(2rem, 4.2vw, 3.5rem)/1 var(--cinema-mono, monospace);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.08em;
+}
+
 .misc-writers {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -203,6 +244,10 @@
 
     .misc-section h2 {
         font-size: 30px;
+    }
+
+    .misc-run {
+        grid-template-columns: 1fr;
     }
 
     .misc-writers {

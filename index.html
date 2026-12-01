@@ -31,7 +31,7 @@
         <link rel="manifest" href="assets/img/favicons/site.webmanifest">
         <link rel="mask-icon" href="assets/img/favicons/ntu-crest.svg" color="#f23838">
         <meta name="msapplication-TileColor" content="#da532c">
-        <meta name="theme-color" content="#ffffff">
+        <meta name="theme-color" content="#0c0c0c">
 
         <!-- Vendor Stylesheets -->
         
@@ -55,9 +55,11 @@
             gtag('config', 'UA-22940424-1');
         </script>
         <link href="assets/css/minimal-design.css?v=20261121-openenvision-logo-v3" rel="stylesheet">
+        <link href="assets/css/cinema.css?v=20261201-map" rel="stylesheet">
+        <link href="assets/css/cinema-home.css?v=20261201-portrait" rel="stylesheet">
     </head>
 
-    <body>
+    <body class="cinema-site cinema-home">
         <!-- Skip to main content link for accessibility -->
         <a href="#main-content" class="skip-to-main">Skip to main content</a>
         
@@ -88,6 +90,7 @@
     <a href="https://tianshijing.github.io/ScalingOpt/index.html" target="_blank" rel="noopener noreferrer">ScalingOpt</a>
     <a href="https://openenvision.github.io/BlogrXiv/site/index.html" target="_blank" rel="noopener noreferrer">BlogrXiv</a>
     <a href="https://openenvision.github.io/ScholarTube/" target="_blank" rel="noopener noreferrer">ScholarTube</a>
+    <a href="https://openenvision.org/GameMap/" target="_blank" rel="noopener noreferrer">GameMap</a>
    </div></details>
   </nav>
  </div>
@@ -98,46 +101,70 @@
         <!-- Main Content -->
         <main id="main-content" class="main minh-100vh" role="main" aria-label="Main content">
             <!-- Hero Section -->
-            <section class="minimal-hero" aria-label="Hero introduction">
- <div class="container hero-layout">
- <div class="hero-copy">
-  <h1 class="calligraphy-name">Juanxi Tian<span aria-hidden="true">.</span> <span class="calligraphy-chinese" lang="zh-Hans">（田隽熙）</span></h1>
-  <p class="minimal-hero-subtitle">PhD Student <span aria-hidden="true">·</span> NTU</p>
-  <ul class="minimal-interests" aria-label="Research interests"><li>Efficient AI</li><li>Generative AI</li><li>Foundation Models</li><li>World Models</li></ul>
-  <div class="minimal-actions"><a href="#section-1" class="minimal-button minimal-button-primary">Explore <i class="fas fa-arrow-down" aria-hidden="true"></i></a><a href="research.html" class="minimal-button">Research <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
-  <div class="minimal-social"><a href="https://scholar.google.com/citations?user=6QB6Q8gAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://github.com/tianshijing" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://x.com/JuanxiTian" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.linkedin.com/in/juanxi-tian/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
-  <blockquote class="hero-quote">
-   <p class="hero-quote-chinese" lang="zh-Hant">“我將成為偉大的落伍者，有朝一日重現於歷史之上。”</p>
-   <p class="hero-quote-english" lang="en">“I shall become a great anachronism, and one day reappear on the stage of history.”</p>
-  </blockquote>
- </div>
- <figure class="hero-swan"><img src="assets/img/images/hero-black-swan.png" alt="A black swan painted in ink, with a red beak and delicate water ripples" width="1254" height="1254" decoding="async" fetchpriority="high"></figure>
- </div>
-</section>
+            <section class="cinema-hero" aria-labelledby="cinema-home-title">
+                <div class="cinema-hero-scene" aria-hidden="true">
+                    <img class="cinema-hero-image" data-cinema-image src="assets/img/images/avatar.jpg"
+                         width="2304" height="1728" alt="" decoding="async" fetchpriority="high">
+                </div>
+                <div class="cinema-hero-shade" aria-hidden="true"></div>
+                <div class="cinema-grain" aria-hidden="true"></div>
+                <div class="cinema-hero-frame" aria-hidden="true"></div>
+
+                <div class="container cinema-hero-content">
+                    <div class="cinema-hero-primary">
+                        <p class="cinema-hero-role cinema-hero-credit">PhD Student <span aria-hidden="true">/</span> NTU</p>
+                        <h1 id="cinema-home-title">Juanxi Tian <span lang="zh-Hans">田隽熙</span></h1>
+                        <ul class="cinema-hero-interests cinema-hero-credit" aria-label="Research interests">
+                            <li>Efficient AI</li>
+                            <li>Generative AI</li>
+                            <li>Foundation Models</li>
+                            <li>World Models</li>
+                        </ul>
+                        <div class="cinema-hero-actions cinema-hero-credit">
+                            <a href="#section-1" class="cinema-button cinema-button--solid">Explore</a>
+                            <a href="research.html" class="cinema-button">Research</a>
+                        </div>
+                    </div>
+                    <div class="cinema-hero-bottom cinema-hero-credit">
+                        <div class="cinema-hero-social" aria-label="Social and research profiles">
+                            <a href="https://scholar.google.com/citations?user=6QB6Q8gAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+                            <a href="https://github.com/tianshijing" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            <a href="https://x.com/JuanxiTian" target="_blank" rel="noopener noreferrer">X</a>
+                            <a href="https://www.linkedin.com/in/juanxi-tian/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        </div>
+                        <blockquote class="cinema-hero-quote">
+                            <p lang="zh-Hant">“我將成為偉大的落伍者，有朝一日重現於歷史之上。”</p>
+                            <p lang="en">“I shall become a great anachronism, and one day reappear on the stage of history.”</p>
+                        </blockquote>
+                    </div>
+                </div>
+            </section>
+            <nav class="cinema-contents" aria-label="On this page">
+                <div class="container">
+                    <a href="#section-1">About</a>
+                    <a href="#education">Education</a>
+                    <a href="#internship">Internship</a>
+                    <a href="#news-section">Latest News</a>
+                </div>
+            </nav>
             <!-- End of Hero Section -->
 
             <!-- About Section -->
-            <section id="section-1" class="py-8 py-lg-10" aria-label="About Juanxi Tian">
+            <section id="section-1" aria-labelledby="about-title">
                 <div class="container">
                     <!-- Section Header -->
-                    <div class="row justify-content-center mb-6">
-                        <div class="col-lg-8 text-center">
-                            <h2 class="section-title mb-4">
-                                <span class="text-gradient-primary">About Me</span>
-                            </h2>
-                            <p class="section-subtitle text-muted">
-                                Researcher & PhD Student
-                            </p>
-                        </div>
+                    <div class="cinema-section-heading" data-cinema-reveal>
+                        <h2 id="about-title" class="section-title">About Me</h2>
+                        <p class="section-subtitle">Researcher &amp; PhD Student</p>
                     </div>
 
                     <div class="row align-items-center">
                         <!-- Profile Image -->
                         <div class="col-lg-4 mb-5 mb-lg-0">
-                            <div class="profile-image-container">
+                            <div class="profile-image-container" data-cinema-reveal>
                                 <div class="profile-image-wrapper" data-photo-proximity="72">
-                                    <img src="assets/img/images/avatar-portrait.png" alt="Juanxi Tian" class="profile-image" decoding="async">
-                                    <img src="assets/img/images/avatar.jpg" alt="" aria-hidden="true" class="profile-image profile-image--alternate" decoding="async">
+                                    <img src="assets/img/images/avatar-illustration.png" alt="Illustrated portrait of Juanxi Tian" class="profile-image" width="1024" height="1536" loading="lazy" decoding="async">
+                                    <img src="assets/img/images/avatar.jpg" alt="" aria-hidden="true" class="profile-image profile-image--alternate" width="2304" height="1728" loading="lazy" decoding="async">
                                     <div class="profile-image-overlay">
                                         <div class="profile-status">
                                             <i class="fas fa-circle text-success"></i>
@@ -152,7 +179,7 @@
                         <div class="col-lg-8">
                             <div class="about-card">
                                 <!-- Name and Title -->
-                                <div class="about-header mb-4">
+                                <div class="about-header mb-4" data-cinema-reveal>
                                     <h3 class="about-name calligraphy-name mb-2">Juanxi Tian <span class="chinese-name calligraphy-chinese" lang="zh-Hans">田隽熙｜世憬</span></h3>
                                     <p class="about-title text-primary mb-3">PhD Student</p>
                                     <p class="about-affiliation text-muted">NTU</p>
@@ -287,34 +314,34 @@
             <section id="experience-section" aria-label="Education and internship">
                 <div class="container">
                     <section id="education" class="career-group" aria-labelledby="education-title">
-                        <h2 id="education-title" class="section-title">Education</h2>
+                        <h2 id="education-title" class="section-title" data-cinema-reveal>Education</h2>
                         <div class="career-entries">
-                            <article class="career-entry">
+                            <article class="career-entry" data-cinema-reveal>
                                 <p class="career-dates"><time datetime="2026-08">2026.08</time> – <time datetime="2030-06">2030.06</time></p>
                                 <div class="career-identity"><div class="career-logo"><img src="assets/img/favicons/ntu-crest.svg" alt="" width="88" height="64" loading="lazy"></div><div><h3>Nanyang Technological University</h3><p>PhD · Expected completion in June 2030</p></div></div>
                             </article>
-                            <article class="career-entry">
+                            <article class="career-entry" data-cinema-reveal>
                                 <p class="career-dates"><time datetime="2021-08">2021.08</time> – <time datetime="2025-06">2025.06</time></p>
                                 <div class="career-identity"><div class="career-logo"><img src="assets/img/logos/hkbu.svg" alt="" width="88" height="64" loading="lazy"></div><div><h3>Hong Kong Baptist University</h3><p>BSc (Honours) in Computer Science & Artificial Intelligence</p></div></div>
                             </article>
                         </div>
                     </section>
                     <section id="internship" class="career-group" aria-labelledby="internship-title">
-                        <h2 id="internship-title" class="section-title">Internship</h2>
+                        <h2 id="internship-title" class="section-title" data-cinema-reveal>Internship</h2>
                         <div class="career-entries">
-                            <article class="career-entry">
+                            <article class="career-entry" data-cinema-reveal>
                                 <p class="career-dates"><time datetime="2026-09">2026.09</time> – Now</p>
                                 <div class="career-identity"><div class="career-logo"><img src="assets/img/logos/tencent.png" alt="" width="88" height="64" loading="lazy"></div><div><h3>Tencent</h3><p>Research Intern</p></div></div>
                             </article>
-                            <article class="career-entry">
+                            <article class="career-entry" data-cinema-reveal>
                                 <p class="career-dates"><time datetime="2026-01">2026.01</time> – <time datetime="2026-07">2026.07</time></p>
                                 <div class="career-identity"><div class="career-logo"><img src="assets/img/logos/alibaba.png" alt="" width="88" height="64" loading="lazy"></div><div><h3>Alibaba</h3><p>Research Intern</p></div></div>
                             </article>
-                            <article class="career-entry">
+                            <article class="career-entry" data-cinema-reveal>
                                 <p class="career-dates"><time datetime="2025-07">2025.07</time> – <time datetime="2025-12">2025.12</time></p>
                                 <div class="career-identity"><div class="career-logo career-logo--shanghai"><img src="assets/img/logos/shanghai-ai-lab.png" alt="" width="88" height="32" loading="lazy"></div><div><h3>Shanghai AI Lab</h3><p>Research Intern</p></div></div>
                             </article>
-                            <article class="career-entry">
+                            <article class="career-entry" data-cinema-reveal>
                                 <p class="career-dates"><time datetime="2025-01">2025.01</time> – <time datetime="2025-06">2025.06</time></p>
                                 <div class="career-identity"><div class="career-logo"><img src="assets/img/logos/cuhk.svg" alt="" width="88" height="64" loading="lazy"></div><div><h3>The Chinese University of Hong Kong · MMLab</h3><p>Research Intern</p></div></div>
                             </article>
@@ -325,24 +352,37 @@
             <!-- End of Education and Internship -->
 
             <!-- News Section -->
-            <section id="news-section" class="py-8 py-lg-10 bg-light" aria-label="Latest news and updates">
+            <section id="news-section" aria-labelledby="news-title">
                 <div class="container">
                     <!-- Section Header -->
-                    <div class="row justify-content-center mb-6">
-                        <div class="col-lg-8 text-center">
-                            <h2 class="section-title mb-4">
-                                <span class="text-gradient-primary">Latest News</span>
-                            </h2>
-                            <p class="section-subtitle text-muted">
-                                Recent updates, achievements, and announcements
-                            </p>
-                        </div>
+                    <div class="cinema-section-heading" data-cinema-reveal>
+                        <h2 id="news-title" class="section-title">Latest News</h2>
+                        <p class="section-subtitle">Recent updates, achievements, and announcements</p>
                     </div>
 
                     <!-- News List -->
                     <div class="row justify-content-center">
                         <div class="col-lg-10">
                             <div class="news-container" id="latest-news-list" data-collapsed="true">
+                                <!-- News Item: December 2026 Releases -->
+                                <div class="news-item">
+                                    <div class="news-header news-header--static">
+                                        <div class="news-date">
+                                            <span class="date-day">Dec</span>
+                                            <span class="date-month">2026</span>
+                                        </div>
+                                        <div class="news-title">
+                                            <h5>We released several new works. Check out
+                                                <a href="https://ztmotalee.github.io/wmmllm/" target="_blank" rel="noopener noreferrer">WM^MLLM</a>,
+                                                <a href="https://white-yc.github.io/pixelmatte/" target="_blank" rel="noopener noreferrer">PixelMatte</a>,
+                                                <a href="https://github.com/Recreate-AAA/Recreate-AAA" target="_blank" rel="noopener noreferrer">Recreate-AAA</a>,
+                                                <a href="https://openenvision.org/GameMap/" target="_blank" rel="noopener noreferrer">GameMap</a>, and
+                                                <a href="https://openenvision.org/Spec2Repo/" target="_blank" rel="noopener noreferrer">Spec2Repo</a>.
+                                            </h5>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <!-- News Item: November 2026 Running Comeback -->
                                 <div class="news-item">
                                     <div class="news-header" role="button" tabindex="0" aria-expanded="false" aria-controls="news-november-2026-running">
@@ -563,7 +603,7 @@
                             <!-- Call to Action -->
                             <div class="row justify-content-center mt-8">
                                 <div class="col-lg-8 text-center">
-                                    <div class="cta-card">
+                                    <div class="cta-card" data-cinema-reveal>
                                         <h4 class="cta-title mb-3">Interested in Collaborating or Connecting?</h4>
                                         <p class="cta-text mb-4">
                                             I'm always happy to connect on research, collaboration, and new ideas in AI,
@@ -797,5 +837,6 @@
         <!-- Theme Javascripts -->
         <script src="assets/js/theme.js"></script>
         <script src="assets/js/custom-enhancements.js?v=20261101-worldatlas-news"></script>
+        <script src="assets/js/cinema.js?v=20261201" defer></script>
     </body>
 </html>

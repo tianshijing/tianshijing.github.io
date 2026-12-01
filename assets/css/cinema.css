@@ -1,0 +1,385 @@
+/* Shared typography, navigation and motion for the film treatment. */
+:root {
+  --cinema-bg: #0c0c0c;
+  --cinema-panel: #141414;
+  --cinema-ink: #f1f1f1;
+  --cinema-muted: #b6b6b6;
+  --cinema-line: #353535;
+  --cinema-display: "Bodoni 72", Didot, Georgia, "Times New Roman", serif;
+  --cinema-mono: "SFMono-Regular", Consolas, monospace;
+  --cinema-ease: cubic-bezier(.2, .75, .25, 1);
+  --cinema-gutter: clamp(20px, 4vw, 64px);
+}
+
+html:has(.cinema-site) {
+  background: var(--cinema-bg);
+  scroll-padding-top: 86px;
+}
+
+.cinema-site {
+  --brand-ink: var(--cinema-ink);
+  --brand-muted: var(--cinema-muted);
+  --brand-red: var(--cinema-ink);
+  --brand-red-soft: var(--cinema-muted);
+  --brand-surface-warm: var(--cinema-panel);
+  --line: var(--cinema-line);
+  --primary: var(--cinema-ink);
+  color-scheme: dark;
+  background: var(--cinema-bg);
+  color: var(--cinema-ink);
+}
+
+.cinema-site .container {
+  max-width: 1360px;
+  padding-inline: var(--cinema-gutter);
+}
+
+.cinema-site :is(h1, h2, h3, h4, h5, h6, a) {
+  color: var(--cinema-ink);
+}
+
+.cinema-site a:hover {
+  color: #fff;
+}
+
+.cinema-site :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.cinema-site ::selection {
+  background: #eee;
+  color: #111;
+}
+
+.cinema-site .skip-to-main {
+  background: #f1f1f1;
+  color: #111;
+}
+
+.cinema-site :is(.text-primary, .text-success, .text-danger, .text-secondary, .text-dark, .text-body) {
+  color: var(--cinema-ink) !important;
+}
+
+.cinema-site :is(.text-muted, .text-500, .text-600) {
+  color: var(--cinema-muted) !important;
+}
+
+.cinema-site .bg-light {
+  background: var(--cinema-bg) !important;
+}
+
+.cinema-site .text-gradient-primary {
+  background: none;
+  color: var(--cinema-ink);
+  -webkit-text-fill-color: currentColor;
+}
+
+.cinema-site .section-title {
+  font: 400 clamp(2.5rem, 5.5vw, 4.75rem)/1 var(--cinema-display);
+  letter-spacing: -.04em;
+}
+
+.cinema-site img {
+  filter: grayscale(1);
+}
+
+.cinema-site img:is([src^="assets/img/logos/"], [src^="assets/img/favicons/"]),
+.cinema-site .visitor-tracker img {
+  filter: none;
+}
+
+.cinema-site .site-header {
+  background: rgba(12, 12, 12, .94);
+  border-bottom-color: var(--cinema-line);
+  backdrop-filter: blur(16px);
+}
+
+.cinema-site .site-header-inner {
+  min-height: 68px;
+  gap: 32px;
+}
+
+.cinema-site .site-wordmark {
+  color: var(--cinema-ink);
+  font: 400 1.65rem/1.1 var(--cinema-display);
+  letter-spacing: -.035em;
+}
+
+.cinema-site .site-wordmark span {
+  color: var(--cinema-ink);
+}
+
+.cinema-site .site-navigation {
+  gap: clamp(14px, 2.2vw, 32px);
+  font-size: .875rem;
+  font-weight: 500;
+}
+
+.cinema-site .site-navigation > a {
+  position: relative;
+  padding: 24px 0;
+  border: 0;
+  color: var(--cinema-muted);
+  transition: color .2s ease;
+}
+
+.cinema-site .site-navigation > a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--cinema-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .33s var(--cinema-ease);
+}
+
+.cinema-site .site-navigation > a:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--cinema-ink);
+}
+
+.cinema-site .site-navigation > a:is(:hover, :focus-visible, [aria-current])::after {
+  transform: scaleX(1);
+}
+
+.cinema-site .site-links summary {
+  color: var(--cinema-muted);
+  white-space: nowrap;
+}
+
+.cinema-site .site-links[open] summary,
+.cinema-site .site-links summary:hover {
+  color: var(--cinema-ink);
+}
+
+.cinema-site .site-links-menu {
+  min-width: 184px;
+  background: var(--cinema-panel);
+  border-color: var(--cinema-line);
+  box-shadow: 0 14px 48px #0008;
+}
+
+.cinema-site .site-links-menu a:hover {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+.cinema-site .site-menu-toggle {
+  padding: 8px 14px;
+  min-height: 42px;
+  color: var(--cinema-ink);
+  border-color: var(--cinema-line);
+  background: transparent;
+}
+
+.cinema-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: #f1f1f1;
+  transform: scaleX(var(--cinema-progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.cinema-site .btn {
+  border-radius: 0;
+}
+
+.cinema-site :is(.btn-primary, .btn-outline-primary, .btn-modern) {
+  border-color: #666;
+  background: transparent;
+  color: var(--cinema-ink);
+}
+
+.cinema-site .btn-primary {
+  border-color: var(--cinema-ink);
+  color: #111;
+  background: var(--cinema-ink);
+}
+
+.cinema-site :is(.btn-primary, .btn-outline-primary, .btn-modern):is(:hover, :focus-visible) {
+  color: #111;
+  border-color: #fff;
+  background: #fff;
+}
+
+.cinema-button {
+  display: inline-flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 1px solid #888;
+  background: #1114;
+  color: var(--cinema-ink);
+  font-size: .875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .25s, background-color .25s, border-color .25s;
+}
+
+.cinema-site .cinema-button--solid,
+.cinema-site .cinema-button:is(:hover, :focus-visible) {
+  border-color: var(--cinema-ink);
+  background: var(--cinema-ink);
+  color: #111;
+  text-decoration: none;
+}
+
+.cinema-site .cinema-button--solid:is(:hover, :focus-visible) {
+  background: #bfbfbf;
+  border-color: #bfbfbf;
+}
+
+.cinema-site .modern-footer {
+  margin-top: 0;
+  border-top: 1px solid #2f2f2f;
+  background: #080808;
+}
+
+.cinema-site .modern-footer::after {
+  height: clamp(140px, 21vw, 285px);
+  min-height: 0;
+  background-image: linear-gradient(#080808, transparent 48%, #080808), url("../img/backgrounds/footer-flames.png");
+  background-blend-mode: normal;
+  background-position: center, center 58%;
+}
+
+.cinema-site .footer-main {
+  padding-top: clamp(42px, 7vw, 104px);
+  background: transparent;
+}
+
+.cinema-site .footer-name {
+  margin-bottom: 12px;
+  font: 400 clamp(2.15rem, 5vw, 4rem)/1 var(--cinema-display);
+  letter-spacing: -.045em;
+}
+
+.cinema-site :is(.footer-title, .footer-affiliation, .footer-description, .footer-contact, .contact-item, .footer-links a) {
+  color: var(--cinema-muted);
+}
+
+.cinema-site .footer-section-title {
+  font: 500 .82rem/1.4 var(--cinema-mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.cinema-site .footer-links a:focus {
+  color: #fff;
+}
+
+.cinema-site .footer-bottom {
+  background: #080808;
+}
+
+.cinema-site .social-icon:is(:hover, :focus-visible) {
+  color: #111;
+  background: var(--cinema-ink);
+  border-color: var(--cinema-ink);
+}
+
+.cinema-site #back-to-top {
+  border: 1px solid #666;
+  color: var(--cinema-ink);
+  background: #141414;
+}
+
+.cinema-grain {
+  position: absolute;
+  z-index: 2;
+  inset: -16px;
+  pointer-events: none;
+  background-image: url("../img/backgrounds/film-grain.png");
+  background-size: 128px 128px;
+  opacity: .17;
+  mix-blend-mode: soft-light;
+}
+
+@keyframes cinema-grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-7px, 4px); }
+  40% { transform: translate(5px, -8px); }
+  60% { transform: translate(-4px, -3px); }
+  80% { transform: translate(8px, 6px); }
+}
+
+@keyframes cinema-cut-out {
+  to { opacity: 0; filter: brightness(.45); }
+}
+
+@keyframes cinema-cut-in {
+  from { opacity: 0; clip-path: inset(12% 0 12% 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cinema-site .cinema-grain {
+    animation: cinema-grain-shift .8s steps(1) 4 !important;
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: cinema-cut-out .22s ease-in both !important;
+  }
+
+  ::view-transition-new(root) {
+    animation: cinema-cut-in .46s var(--cinema-ease) both !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  html:has(.cinema-site) {
+    scroll-padding-top: 76px;
+  }
+
+  .cinema-site .site-header-inner {
+    flex-wrap: nowrap;
+    gap: 16px;
+    min-height: 62px;
+  }
+
+  .cinema-site .site-navigation {
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100dvh - 62px);
+    overflow-y: auto;
+    gap: 0;
+    padding: 8px var(--cinema-gutter) 20px;
+    border-bottom: 1px solid var(--cinema-line);
+    background: #101010;
+    box-shadow: 0 20px 40px #0008;
+  }
+
+  .cinema-site .site-navigation > a {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--cinema-line);
+  }
+
+  .cinema-site .site-navigation > a::after {
+    content: none;
+  }
+
+  .cinema-site .site-navigation > a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: .35em;
+  }
+
+  .cinema-site .site-links-menu {
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-progress {
+    display: none;
+  }
+}

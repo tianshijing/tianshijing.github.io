@@ -10,10 +10,10 @@
 .roadmap-scope { font: 11px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .04em; color: #777; padding-top: 6px; white-space: nowrap; }
 .roadmap-figure { margin: 0; }
 .roadmap-root { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; padding-bottom: 32px; }
-.roadmap-root p { font-size: 16px; font-weight: 600; letter-spacing: -.02em; margin: 0; }
+.roadmap-root p { font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; margin: 0; }
 .roadmap-root-mark { width: 7px; height: 7px; background: #df1f26; }
 .roadmap-root::after { content: ''; position: absolute; bottom: 0; left: 50%; height: 22px; width: 1px; background: #c9c9c9; }
-.roadmap-tracks { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; list-style: none; padding: 0; margin: 0; }
+.roadmap-tracks { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 24px; list-style: none; padding: 0; margin: 0; }
 .roadmap-track { position: relative; padding-top: 34px; min-width: 0; }
 .roadmap-track::before { content: ''; position: absolute; top: 0; left: -12px; right: -12px; border-top: 1px solid #c9c9c9; }
 .roadmap-track:first-child::before { left: 50%; }
@@ -74,7 +74,7 @@ a.roadmap-paper:hover, a.roadmap-paper:focus-visible { background: #fff; border-
  .roadmap-heading h2 { font-size: 27px; }
  .roadmap-scope { display: block; margin-top: 15px; }
  .roadmap-root { justify-content: flex-start; padding: 0 0 25px; }
- .roadmap-root p { font-size: 15px; }
+ .roadmap-root p { font-size: 1.125rem; }
  .roadmap-root::after { left: 3px; bottom: 0; height: 16px; }
  .roadmap-tracks { display: block; border-left: 1px solid #c9c9c9; margin-left: 3px; padding-left: 24px; }
  .roadmap-track { padding-top: 0; padding-bottom: 32px; }

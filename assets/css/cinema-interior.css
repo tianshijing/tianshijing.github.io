@@ -1,0 +1,875 @@
+/* Full-width photographs and title cards shared by the interior pages. */
+.cinema-interior #main-content {
+    min-height: 0;
+    padding-top: 0;
+    background: var(--cinema-bg);
+    color: var(--cinema-ink);
+}
+
+.cinema-chapter {
+    --chapter-frame: clamp(12px, 2vw, 30px);
+    position: relative;
+    display: grid;
+    align-items: end;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: clamp(390px, 66svh, 620px);
+    padding-block: 88px clamp(90px, 11vh, 128px);
+    border-bottom: 1px solid var(--cinema-line);
+    background: #080808;
+    color: #f7f6f3;
+}
+
+.cinema-chapter-image,
+.cinema-chapter-shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.cinema-interior .cinema-chapter-image {
+    z-index: -2;
+    object-fit: cover;
+    object-position: var(--chapter-position, center);
+    filter: grayscale(1) contrast(1.08) brightness(var(--chapter-exposure, .84));
+    transform: translate3d(0, var(--cinema-drift-y, 0px), 0) scale(1.07);
+}
+
+.cinema-chapter-shade {
+    z-index: -1;
+    background:
+        linear-gradient(90deg, rgb(0 0 0 / .68), rgb(0 0 0 / .26) 58%, rgb(0 0 0 / .08)),
+        linear-gradient(0deg, rgb(0 0 0 / .94), rgb(0 0 0 / .3) 51%, rgb(0 0 0 / .06) 79%, rgb(0 0 0 / .24));
+}
+
+.cinema-chapter-shade::before {
+    content: "";
+    position: absolute;
+    inset: var(--chapter-frame);
+    border: 1px solid rgb(255 255 255 / .21);
+}
+
+.cinema-chapter-content {
+    width: 100%;
+    min-width: 0;
+}
+
+.cinema-chapter-content h1 {
+    margin: 0;
+    color: inherit;
+    font: 400 clamp(62px, 9vw, 142px) / .92 var(--cinema-display);
+    letter-spacing: -.065em;
+    text-wrap: balance;
+}
+
+.cinema-chapter-location {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 24px;
+    color: #e5e4e1;
+    font: 400 .78rem/1.5 var(--cinema-mono);
+    letter-spacing: .085em;
+    text-transform: uppercase;
+}
+
+.cinema-chapter-location::before {
+    content: "";
+    flex: 0 0 clamp(16px, 3vw, 38px);
+    height: 1px;
+    background: currentColor;
+}
+
+.cinema-chapter-subtitle {
+    margin: 26px 0 0;
+    max-width: 42rem;
+    color: #e5e4e1;
+    font-size: clamp(1rem, 2vw, 1.22rem);
+    line-height: 1.55;
+}
+
+.cinema-chapter-credit {
+    position: absolute;
+    inset: auto 0 calc(var(--chapter-frame) + 13px);
+    margin-inline: auto;
+    color: #e1e0de;
+    font-size: .75rem;
+    line-height: 1.45;
+    text-align: right;
+}
+
+.cinema-chapter-credit a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: .17em;
+}
+
+.cinema-research .cinema-chapter {
+    --chapter-position: 56% 51%;
+}
+
+.cinema-publications .cinema-chapter {
+    --chapter-position: center 34%;
+}
+
+.cinema-blogs .cinema-chapter {
+    --chapter-position: center 50%;
+    --chapter-exposure: 1.02;
+}
+
+.cinema-projects .cinema-chapter {
+    --chapter-position: center 53%;
+    --chapter-exposure: 1;
+}
+
+.cinema-service .cinema-chapter {
+    --chapter-position: 67% 58%;
+}
+
+.cinema-misc .cinema-chapter {
+    --chapter-position: 59% 45%;
+    --chapter-exposure: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .cinema-chapter-image {
+        animation: cinema-chapter-exposure 5s cubic-bezier(.16, 1, .3, 1) both !important;
+    }
+
+    .cinema-chapter-content h1 {
+        animation: cinema-chapter-title 920ms cubic-bezier(.16, 1, .3, 1) 70ms both !important;
+    }
+
+    .cinema-chapter-location,
+    .cinema-chapter-subtitle {
+        animation: cinema-chapter-copy 810ms cubic-bezier(.16, 1, .3, 1) both !important;
+    }
+
+    .cinema-chapter-subtitle {
+        animation-delay: 260ms !important;
+    }
+}
+
+@keyframes cinema-chapter-exposure {
+    from { scale: 1.09; }
+    to { scale: 1; }
+}
+
+@keyframes cinema-chapter-title {
+    from {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0);
+        translate: 0 22px;
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(-12% -12% -22% -12%);
+        translate: 0 0;
+    }
+}
+
+@keyframes cinema-chapter-copy {
+    from {
+        opacity: 0;
+        translate: 0 10px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* The covered sections use a single type hierarchy and divider system. */
+.cinema-interior #main-content :is(
+    .pub-year-heading, .roadmap-heading h2, .publication-list-heading h2,
+    .research-intro h2, .research-topics h2, .research-framework h2,
+    .service-section-intro h2, .service-page-close h2, .coming-soon-title,
+    .misc-section h2, .misc-latentia-copy h3
+) {
+    color: var(--cinema-ink);
+    font: 400 clamp(34px, 4.5vw, 67px) / 1.02 var(--cinema-display);
+    letter-spacing: -.045em;
+    text-wrap: balance;
+}
+
+.cinema-interior #main-content :is(
+    .roadmap-paper, .tech-report-links a, .project-toggle, .pub-sidebar-link,
+    .misc-jump-links a, .misc-writer-portrait, .misc-artwork-link
+):focus-visible {
+    outline: 2px solid var(--cinema-ink);
+    outline-offset: 4px;
+}
+
+.cinema-index h5,
+.cinema-interior .pub-category-heading,
+.cinema-interior .roadmap-scope,
+.cinema-interior .roadmap-paper-meta,
+.cinema-interior .service-section-kicker,
+.cinema-interior .service-feature-label {
+    color: var(--cinema-muted);
+    font: 400 .78rem/1.6 var(--cinema-mono);
+    letter-spacing: .075em;
+    text-transform: uppercase;
+}
+
+.cinema-interior #section-1 {
+    padding-block: clamp(45px, 8vw, 110px) !important;
+    background: transparent;
+}
+
+.cinema-index > div {
+    max-width: 19rem;
+}
+
+.cinema-interior .pub-sidebar-link {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--cinema-line);
+    background: transparent;
+    color: var(--cinema-muted);
+    font-size: .9rem;
+}
+
+.cinema-interior .pub-sidebar-link:is(.active, :hover, :focus-visible) {
+    background: transparent;
+    color: var(--cinema-ink);
+}
+
+.cinema-interior :is(.pub-year-block, .pub-paper-item) {
+    border-color: var(--cinema-line);
+    background: transparent;
+    color: var(--cinema-ink);
+}
+
+.cinema-interior :is(.pub-year-block, .pub-paper-item):hover {
+    border-color: var(--cinema-line);
+    background: transparent;
+}
+
+.cinema-interior .pub-paper-item a,
+.cinema-interior .pub-paper-item a:hover {
+    color: var(--cinema-ink);
+    text-decoration: underline;
+    text-decoration-color: #777;
+    text-underline-offset: .22em;
+}
+
+.cinema-interior .pub-paper-item a:hover {
+    text-decoration-color: currentColor;
+}
+
+/* Research interests and the two-column research framework. */
+.cinema-research :is(.research-opening, .research-topics, .research-framework) {
+    padding-block: clamp(42px, 7vw, 94px) 0;
+}
+
+.cinema-research .research-intro {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 20px;
+}
+
+.cinema-research .research-intro h2 {
+    margin: 0 !important;
+}
+
+.cinema-research .research-intro-actions {
+    grid-area: auto;
+    align-self: end;
+}
+
+.research-topics h2,
+.research-framework h2 {
+    margin-bottom: 16px;
+}
+
+.research-topics > .container > p,
+.research-framework-intro p {
+    max-width: 45rem;
+    margin-bottom: 26px;
+    color: var(--cinema-muted);
+}
+
+.research-topics ul,
+.research-pillar ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.research-topics li {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 2fr);
+    gap: clamp(16px, 4vw, 60px);
+    padding: 28px 0;
+    border-top: 1px solid var(--cinema-line);
+}
+
+.research-topics li:last-child {
+    border-bottom: 1px solid var(--cinema-line);
+}
+
+.research-topics h3,
+.research-pillar h3,
+.research-outcome h3 {
+    color: var(--cinema-ink);
+    font: 400 clamp(26px, 3.25vw, 40px)/1.1 var(--cinema-display);
+    letter-spacing: -.025em;
+}
+
+.research-topics li p,
+.research-pillar li p,
+.research-outcome p {
+    margin: 0;
+    color: var(--cinema-muted);
+    line-height: 1.75;
+}
+
+.cinema-research .research-framework {
+    padding-bottom: clamp(20px, 5vw, 60px);
+}
+
+.research-pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.research-pillar,
+.research-outcome {
+    background: var(--cinema-panel);
+    border: 1px solid var(--cinema-line);
+}
+
+.research-pillar {
+    padding: clamp(20px, 3vw, 38px);
+}
+
+.research-pillar header p {
+    margin: 0;
+    color: var(--cinema-muted);
+    font-family: var(--cinema-display);
+    font-size: 1.14rem;
+    font-style: italic;
+}
+
+.research-pillar ul {
+    margin-top: 26px;
+}
+
+.research-pillar li {
+    padding-block: 20px;
+    border-top: 1px solid var(--cinema-line);
+}
+
+.research-pillar li:last-child {
+    padding-bottom: 0;
+}
+
+.research-pillar h4 {
+    margin: 0 0 6px;
+    color: var(--cinema-ink);
+    font-size: 1rem;
+    font-weight: 620;
+    line-height: 1.4;
+}
+
+.research-outcome {
+    position: relative;
+    max-width: 58rem;
+    margin: 58px auto 0;
+    padding: clamp(24px, 4vw, 45px);
+    text-align: center;
+}
+
+.research-outcome::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: 1px;
+    height: 59px;
+    background: var(--cinema-line);
+}
+
+/* Publication roadmap and technical reports. */
+.cinema-interior .publication-roadmap {
+    padding-top: clamp(52px, 8vw, 108px);
+}
+
+.cinema-interior .roadmap-heading {
+    align-items: baseline;
+    margin-bottom: 40px;
+}
+
+.cinema-interior .roadmap-heading h2 > span {
+    color: inherit;
+}
+
+.cinema-interior :is(.roadmap-heading p, .roadmap-track-description) {
+    max-width: 44rem;
+    color: var(--cinema-muted);
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.cinema-interior .roadmap-root-mark,
+.cinema-interior .roadmap-subtrack-title::before {
+    background: #b6b5b1;
+}
+
+.cinema-interior .roadmap-root::after,
+.cinema-interior .roadmap-track::after,
+.cinema-interior .roadmap-papers > li::before {
+    background: var(--cinema-line);
+}
+
+.cinema-interior .roadmap-track::before,
+.cinema-interior :is(.roadmap-tracks, .roadmap-papers, .roadmap-count, .roadmap-figure figcaption) {
+    border-color: var(--cinema-line);
+}
+
+.cinema-interior .roadmap-topic-title {
+    color: var(--cinema-ink);
+    font: 400 clamp(24px, 3vw, 36px) / 1.05 var(--cinema-display);
+}
+
+.cinema-interior .roadmap-count {
+    color: var(--cinema-muted);
+}
+
+.cinema-interior .roadmap-paper {
+    padding: 16px;
+    border-color: var(--cinema-line);
+    background: var(--cinema-panel);
+    color: var(--cinema-ink);
+    transition: border-color .25s, background .25s;
+}
+
+.cinema-interior a.roadmap-paper:is(:hover, :focus-visible) {
+    border-color: #999;
+    background: #202020;
+    color: var(--cinema-ink);
+}
+
+.cinema-interior .roadmap-paper-name {
+    overflow-wrap: anywhere;
+}
+
+.cinema-interior .roadmap-paper-name svg {
+    stroke: currentColor;
+}
+
+.cinema-interior :is(.roadmap-paper-description, .roadmap-paper--placeholder, .roadmap-figure figcaption, .tech-report-team) {
+    color: var(--cinema-muted);
+    font-size: .88rem;
+}
+
+.cinema-interior .tech-report-name {
+    color: var(--cinema-ink);
+}
+
+/* Project collections and individual repository disclosures. */
+.cinema-projects :is(.project-section-summary, .project-summary, .project-detail-grid p) {
+    color: var(--cinema-muted);
+    font-size: 1rem;
+}
+
+.cinema-projects .project-item {
+    padding-block: 26px 32px;
+}
+
+.cinema-projects .project-item .text-primary b,
+.cinema-projects .project-item:hover .text-primary b {
+    color: var(--cinema-ink) !important;
+    font-size: clamp(19px, 2.45vw, 26px);
+    font-weight: 590;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.cinema-projects :is(.project-repo-path, .project-repo-path i, .project-sidebar-label, .project-detail-grid h6, .project-stars) {
+    color: var(--cinema-muted);
+}
+
+.cinema-projects .project-repo-path {
+    display: flex;
+}
+
+.cinema-projects :is(.project-stars, .project-sidebar-stat, .project-detail-grid, .project-tags span) {
+    border: 1px solid var(--cinema-line);
+    border-radius: 0;
+    background: var(--cinema-panel);
+}
+
+.cinema-projects :is(.project-stars i, .project-sidebar-number, .project-tags .project-role-tag) {
+    color: var(--cinema-ink);
+}
+
+.cinema-projects .project-sidebar-stat {
+    min-width: 0;
+    padding: 12px;
+}
+
+.cinema-projects .project-sidebar-number {
+    font: 400 1.35rem/1 var(--cinema-mono);
+}
+
+.cinema-projects .project-sidebar-label,
+.cinema-projects .project-tags span {
+    color: var(--cinema-muted);
+    font-size: .8rem;
+}
+
+.cinema-projects .project-tags .project-role-tag {
+    border-color: #747474;
+}
+
+.cinema-projects .project-actions {
+    gap: 14px;
+}
+
+.cinema-projects .project-toggle {
+    min-height: 36px;
+    margin: 0;
+    padding: 4px 12px;
+    border-color: #646464;
+    background: transparent;
+    color: var(--cinema-ink);
+    transition: color .2s, background .2s, border-color .2s;
+}
+
+.cinema-projects .project-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    border-color: var(--cinema-ink);
+    background: var(--cinema-ink);
+    color: var(--cinema-bg);
+}
+
+/* Service highlights and reviewing venues. */
+.cinema-service .service-hero-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 0;
+    border-bottom: 1px solid var(--cinema-line);
+    background: transparent;
+}
+
+.cinema-service .service-hero-metric {
+    margin: 0;
+    padding: clamp(19px, 3vw, 39px) 12px;
+    border-right: 1px solid var(--cinema-line);
+    text-align: center;
+}
+
+.cinema-service .service-hero-metric:last-child {
+    border-right: 0;
+}
+
+.cinema-service .service-hero-metric-number {
+    color: var(--cinema-ink);
+    font: 400 clamp(30px, 5vw, 59px)/1 var(--cinema-display);
+}
+
+.cinema-service .service-hero-metric-label {
+    margin-top: 8px;
+    color: var(--cinema-muted);
+    font: 400 .8rem/1.4 var(--cinema-mono);
+    letter-spacing: .035em;
+}
+
+.cinema-service :is(.service-page-section, .service-page-close) {
+    padding-block: clamp(48px, 8vw, 106px);
+}
+
+.cinema-service .service-page-section--muted {
+    background: transparent;
+    border-block: 1px solid var(--cinema-line);
+}
+
+.cinema-service :is(.service-section-intro p, .service-feature-text, .review-venue-chip small, .service-page-close p) {
+    color: var(--cinema-muted);
+}
+
+.cinema-service .service-feature-panel {
+    padding: clamp(18px, 4vw, 38px);
+    border-color: var(--cinema-line);
+    background: var(--cinema-panel);
+}
+
+.cinema-service .service-feature-header {
+    gap: clamp(12px, 2vw, 22px);
+}
+
+.cinema-service .service-feature-header h3 {
+    color: var(--cinema-ink);
+    font: 400 clamp(25px, 3vw, 39px)/1.08 var(--cinema-display);
+}
+
+.cinema-service .service-feature-icon {
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--cinema-line);
+    background: #101010;
+    color: var(--cinema-ink);
+    font-size: 1rem;
+}
+
+.cinema-service :is(.review-venue-chip, .service-role-item) {
+    min-width: 0;
+    border: 1px solid var(--cinema-line);
+    border-radius: 0;
+    background: #101010;
+    color: var(--cinema-ink);
+}
+
+.cinema-service :is(.review-venue-chip span, .service-feature-text strong, .service-role-item i) {
+    color: var(--cinema-ink);
+}
+
+.cinema-service .service-page-close {
+    border: 0;
+    background: transparent;
+}
+
+/* Blog and slide index. */
+.cinema-blogs .blog-index {
+    padding-block: clamp(52px, 9vw, 122px) clamp(28px, 5vw, 70px);
+}
+
+.coming-soon-description,
+.content-type-description {
+    margin: 0;
+    color: var(--cinema-muted);
+    font-size: 1rem;
+}
+
+.coming-soon-description {
+    max-width: 37rem;
+    line-height: 1.7;
+}
+
+.cinema-blogs .coming-soon-description {
+    margin-bottom: clamp(30px, 6vw, 58px) !important;
+}
+
+.cinema-blogs .content-type-card {
+    color: var(--cinema-ink);
+}
+
+.content-type-icon svg {
+    width: 31px;
+    height: 31px;
+    color: var(--cinema-muted);
+}
+
+.cinema-blogs :is(.content-type-title, .cta-heading) {
+    color: var(--cinema-ink);
+    font: 400 clamp(23px, 2.75vw, 34px) / 1.1 var(--cinema-display);
+}
+
+.cinema-blogs .cta-heading {
+    margin-bottom: 20px;
+}
+
+.cinema-blogs .coming-soon-cta {
+    padding-top: clamp(24px, 4vw, 48px);
+    border-top: 1px solid var(--cinema-line);
+}
+
+.blog-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.blog-actions .blogxiv-cta-logo {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.cinema-blogs .social-follow-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    background: transparent;
+    color: var(--cinema-muted);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.cinema-blogs .social-follow-btn:hover {
+    background: transparent;
+    color: var(--cinema-ink);
+}
+
+.cinema-blogs .social-follow-btn .x-icon {
+    width: 15px;
+    height: 15px;
+}
+
+/* Literary portraits and the original Latentia art. */
+.cinema-misc .misc-jump-links {
+    margin-top: 22px;
+}
+
+.cinema-misc .misc-jump-links a {
+    color: #f7f6f3;
+    text-decoration-color: #aaa;
+}
+
+.cinema-misc .misc-section {
+    padding-block: clamp(42px, 7vw, 88px);
+}
+
+.cinema-misc .misc-literature {
+    border-top: 0;
+}
+
+.cinema-misc .misc-writers li::before {
+    display: none;
+}
+
+.cinema-misc :is(.misc-writer-portrait, .misc-artwork-link) {
+    overflow: hidden;
+    border: 1px solid var(--cinema-line);
+    background: var(--cinema-panel);
+}
+
+.cinema-misc :is(.misc-writer-portrait, .misc-artwork-link) img {
+    filter: grayscale(1) contrast(1.08);
+    transition: scale .8s cubic-bezier(.22, .61, .36, 1), filter .4s;
+}
+
+.cinema-misc :is(.misc-writer-portrait, .misc-artwork-link):is(:hover, :focus-visible) img {
+    filter: grayscale(1) contrast(1.12) brightness(1.08);
+    scale: 1.035;
+}
+
+.cinema-misc .misc-latentia-tagline {
+    color: var(--cinema-ink);
+    font-family: var(--cinema-display);
+    font-weight: 400;
+}
+
+.cinema-misc .minimal-button-primary {
+    border-color: var(--cinema-ink);
+    background: var(--cinema-ink);
+    color: #111;
+}
+
+.cinema-misc .minimal-button-primary:is(:hover, :focus-visible) {
+    border-color: #c3c3c3;
+    background: #c3c3c3;
+    color: #111;
+}
+
+@media (max-width: 991.98px) {
+    .cinema-index > div {
+        max-width: none;
+    }
+
+    .cinema-projects .cinema-index > div {
+        padding-block: 0 32px !important;
+    }
+
+    .cinema-projects .project-sidebar-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cinema-interior .roadmap-heading {
+        margin-bottom: 26px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .cinema-chapter {
+        min-height: clamp(370px, 65svh, 510px);
+    }
+
+    .cinema-chapter-content h1 {
+        font-size: clamp(53px, 12vw, 94px);
+    }
+
+    .cinema-chapter-shade {
+        background: linear-gradient(0deg, rgb(0 0 0 / .95), rgb(0 0 0 / .57) 47%, rgb(0 0 0 / .1) 85%);
+    }
+
+    .research-topics li,
+    .research-pillar-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .research-topics li h3 {
+        margin-bottom: 0;
+    }
+
+    .research-outcome {
+        text-align: left;
+    }
+
+    .cinema-misc .misc-writers li {
+        padding-block: 14px;
+        border-top: 1px solid var(--cinema-line);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cinema-chapter {
+        padding-top: 65px;
+    }
+
+    .cinema-chapter-credit {
+        text-align: left;
+    }
+
+    .cinema-chapter-location {
+        margin-bottom: 18px;
+        font-size: .75rem;
+    }
+
+    .cinema-chapter-subtitle {
+        margin-top: 18px;
+    }
+
+    .cinema-research .research-intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: start;
+    }
+
+    .cinema-research .research-intro-actions {
+        margin-top: 0;
+    }
+
+    .cinema-service .service-hero-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cinema-service .service-hero-metric:nth-child(even) {
+        border-right: 0;
+    }
+
+    .cinema-service .service-hero-metric:nth-child(-n+2) {
+        border-bottom: 1px solid var(--cinema-line);
+    }
+
+    .cinema-service .review-venue-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cinema-service .review-venue-chip {
+        min-height: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cinema-interior .cinema-chapter-image {
+        transform: none;
+    }
+
+    .cinema-misc :is(.misc-writer-portrait, .misc-artwork-link):is(:hover, :focus-visible) img {
+        scale: none;
+    }
+}

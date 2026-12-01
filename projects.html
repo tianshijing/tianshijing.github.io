@@ -32,7 +32,7 @@
         <link rel="manifest" href="assets/img/favicons/site.webmanifest">
         <link rel="mask-icon" href="assets/img/favicons/ntu-crest.svg" color="#f23838">
         <meta name="msapplication-TileColor" content="#da532c">
-        <meta name="theme-color" content="#ffffff">
+        <meta name="theme-color" content="#0c0c0c">
 
         <!-- Vendor Stylesheets -->
         
@@ -87,9 +87,11 @@
           }
         </style>
         <link href="assets/css/minimal-design.css?v=20261022-hant-name" rel="stylesheet">
+        <link href="assets/css/cinema.css?v=20261201-map" rel="stylesheet">
+        <link href="assets/css/cinema-interior.css?v=20261201" rel="stylesheet">
     </head>
 
-    <body>
+    <body class="cinema-site cinema-interior cinema-projects">
         <!-- Skip to main content link for accessibility -->
         <a href="#main-content" class="skip-to-main">Skip to main content</a>
         
@@ -119,6 +121,7 @@
     <a href="https://tianshijing.github.io/ScalingOpt/index.html" target="_blank" rel="noopener noreferrer">ScalingOpt</a>
     <a href="https://openenvision.github.io/BlogrXiv/site/index.html" target="_blank" rel="noopener noreferrer">BlogrXiv</a>
     <a href="https://openenvision.github.io/ScholarTube/" target="_blank" rel="noopener noreferrer">ScholarTube</a>
+    <a href="https://openenvision.org/GameMap/" target="_blank" rel="noopener noreferrer">GameMap</a>
    </div></details>
   </nav>
  </div>
@@ -127,34 +130,23 @@
 
         <!-- Main Content -->
         <main id="main-content" class="main minh-100vh" role="main" aria-label="Main content">
-            <!-- NTU Banner Section -->
-            <section class="ntu-page-banner ntu-page-banner--projects">
-                <div class="bg-container parallax" data-rellax-percentage="0.5" style="background-image: url(assets/img/backgrounds/ntu-yunnan-pavilion-projects.jpg); background-position: center 8%;"></div>
-                <div class="ntu-banner-overlay ntu-banner-overlay--projects"></div>
-                <div class="ntu-banner-decor ntu-banner-decor--top-left"></div>
-                <div class="ntu-banner-decor ntu-banner-decor--bottom-right"></div>
-                <div class="container ntu-banner-content">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-8">
-                            <h1 class="ntu-banner-title">Projects</h1>
-                            <p class="ntu-banner-subtitle">Open Source &amp; Knowledge Sharing</p>
-                            <div class="ntu-banner-campus-label">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Yunnan Garden &middot; Nanyang Technological University</span>
-                            </div>
-                        </div>
-                    </div>
+            <header class="cinema-chapter">
+                <img class="cinema-chapter-image" src="assets/img/backgrounds/ntu-yunnan-pavilion-projects.jpg" width="2560" height="1707" alt="" fetchpriority="high" decoding="async">
+                <div class="cinema-chapter-shade" aria-hidden="true"></div>
+                <div class="cinema-grain" aria-hidden="true"></div>
+                <div class="container cinema-chapter-content">
+                    <p class="cinema-chapter-location">Yunnan Garden &middot; Nanyang Technological University</p>
+                    <h1>Projects</h1>
+                    <p class="cinema-chapter-subtitle">Open Source &amp; Knowledge Sharing</p>
                 </div>
-                <div class="ntu-banner-bottom-fade"></div>
-                <span class="ntu-photo-credit">Photo: Yunnan Garden, NTU &copy; <a href="https://unsplash.com/photos/a-gazebo-in-the-middle-of-a-park-surrounded-by-trees-ps61GJeZm-g" target="_blank">sakura yu</a> / <a href="https://unsplash.com/license" target="_blank">Unsplash License</a></span>
-            </section>
-            <!-- End of NTU Banner Section -->
+                <div class="container cinema-chapter-credit">Yunnan Garden, NTU &copy; <a href="https://unsplash.com/photos/a-gazebo-in-the-middle-of-a-park-surrounded-by-trees-ps61GJeZm-g" target="_blank" rel="noopener noreferrer">sakura yu</a> / <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a></div>
+            </header>
 
             <!-- Section -->
             <section id="section-1" class="pb-0 projects-page">
                 <div class="container">
                     <div class="row">
-                        <div class="col-lg-4 order-lg-1">
+                        <div class="col-lg-4 order-lg-1 cinema-index">
                             <div class="pb-6 pt-6 py-lg-3" data-toggle="sticky" data-sticky-offset-top="100">
                                 <h5 class="mb-4 text-uppercase text-600" style="letter-spacing: 0.1em;">Collections</h5>
                                 <div class="mb-5 mb-lg-6">
@@ -191,12 +183,8 @@
                         </div>
 
                         <div class="col-lg-8 order-lg-2 pb-6 pb-lg-0 pt-lg-3">
-                            <div class="mb-6 project-section-heading">
+                            <div class="mb-6 project-section-heading" data-cinema-reveal>
                                 <span id="awesome-lists"></span>
-                                <div class="pub-stats-badge">
-                                    <i class="fab fa-github"></i>
-                                    <span>Awesome Lists</span>
-                                </div>
                                 <h2 class="mb-4 text-uppercase pub-year-heading">Awesome Lists</h2>
                                 <p class="project-section-summary">
                                     Curated open-source research maps maintained under OpenEnvision, spanning multimodal modeling and visual-agent systems.
@@ -297,12 +285,8 @@
                                 </div>
                             </div>
 
-                            <div class="mb-6 project-section-heading">
+                            <div class="mb-6 project-section-heading" data-cinema-reveal>
                                 <span id="codebase"></span>
-                                <div class="pub-stats-badge">
-                                    <i class="fas fa-code-branch"></i>
-                                    <span>Codebase</span>
-                                </div>
                                 <h2 class="mb-4 text-uppercase pub-year-heading">Codebase</h2>
                                 <p class="project-section-summary">
                                     Open-source codebases I lead or contribute to, supporting reproducible research infrastructure and community use.
@@ -454,12 +438,8 @@
                                 </div>
                             </div>
 
-                            <div class="mb-6 project-section-heading">
+                            <div class="mb-6 project-section-heading" data-cinema-reveal>
                                 <span id="optimizer"></span>
-                                <div class="pub-stats-badge">
-                                    <i class="fas fa-sliders-h"></i>
-                                    <span>Optimizer</span>
-                                </div>
                                 <h2 class="mb-4 text-uppercase pub-year-heading">Optimizer</h2>
                                 <p class="project-section-summary">
                                     Optimizer research and training systems where I participated as a contributor.
@@ -515,12 +495,8 @@
                                 </div>
                             </div>
 
-                            <div class="mb-6 project-section-heading">
+                            <div class="mb-6 project-section-heading" data-cinema-reveal>
                                 <span id="knowledge-sharing-community"></span>
-                                <div class="pub-stats-badge">
-                                    <i class="fas fa-users"></i>
-                                    <span>Knowledge Sharing Community</span>
-                                </div>
                                 <h2 class="mb-4 text-uppercase pub-year-heading">Knowledge Sharing Community</h2>
                                 <p class="project-section-summary">
                                     Community infrastructure for discovering, sharing, and curating high-signal AI research writing and optimization resources.
@@ -777,7 +753,8 @@
         <!-- Theme Javascripts -->
         <script src="assets/js/theme.js"></script>
         <script src="assets/js/custom-enhancements.js?v=20260928"></script>
-        <script src="assets/js/projects.js"></script>
+        <script src="assets/js/projects.js?v=20261201"></script>
         <script src="assets/js/top.js"></script>
+        <script src="assets/js/cinema.js?v=20261201" defer></script>
     </body>
 </html>

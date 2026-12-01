@@ -31,7 +31,7 @@
         <link rel="manifest" href="assets/img/favicons/site.webmanifest">
         <link rel="mask-icon" href="assets/img/favicons/ntu-crest.svg" color="#f23838">
         <meta name="msapplication-TileColor" content="#da532c">
-        <meta name="theme-color" content="#ffffff">
+        <meta name="theme-color" content="#0c0c0c">
 
         <!-- Vendor Stylesheets -->
         
@@ -54,9 +54,11 @@
             gtag('config', 'UA-22940424-1');
         </script>
         <link href="assets/css/minimal-design.css?v=20261022-hant-name" rel="stylesheet">
+        <link href="assets/css/cinema.css?v=20261201-map" rel="stylesheet">
+        <link href="assets/css/cinema-interior.css?v=20261201" rel="stylesheet">
     </head>
 
-    <body>
+    <body class="cinema-site cinema-interior cinema-service">
         <!-- Skip to main content link for accessibility -->
         <a href="#main-content" class="skip-to-main">Skip to main content</a>
 
@@ -86,6 +88,7 @@
     <a href="https://tianshijing.github.io/ScalingOpt/index.html" target="_blank" rel="noopener noreferrer">ScalingOpt</a>
     <a href="https://openenvision.github.io/BlogrXiv/site/index.html" target="_blank" rel="noopener noreferrer">BlogrXiv</a>
     <a href="https://openenvision.github.io/ScholarTube/" target="_blank" rel="noopener noreferrer">ScholarTube</a>
+    <a href="https://openenvision.org/GameMap/" target="_blank" rel="noopener noreferrer">GameMap</a>
    </div></details>
   </nav>
  </div>
@@ -94,50 +97,44 @@
 
         <!-- Main Content -->
         <main id="main-content" class="main service-page-main" role="main" aria-label="Service content">
-            <!-- Service Hero -->
-            <section class="service-page-hero position-relative overflow-hidden" aria-label="Service introduction">
-                <div class="service-page-hero-bg" style="background-image: url(assets/img/backgrounds/ntu-admin-night.jpg);"></div>
-                <div class="service-page-hero-overlay"></div>
-                <div class="container position-relative">
-                    <div class="row align-items-end service-page-hero-row">
-                        <div class="col-lg-8">
-                            <p class="service-page-eyebrow">Academic and Community Service</p>
-                            <h1 class="service-page-title text-white">Service</h1>
-                            <p class="service-page-lead text-white-75">
-                                Reviewing for leading AI and computer vision conferences and journals, and contributing to tools and communities that support scholarly collaboration.
-                            </p>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="service-hero-metrics" aria-label="Service highlights">
-                                <div class="service-hero-metric">
-                                    <span class="service-hero-metric-number">2024</span>
-                                    <span class="service-hero-metric-label">Reviewing Since</span>
-                                </div>
-                                <div class="service-hero-metric">
-                                    <span class="service-hero-metric-number">7</span>
-                                    <span class="service-hero-metric-label">Conferences</span>
-                                </div>
-                                <div class="service-hero-metric">
-                                    <span class="service-hero-metric-number">2</span>
-                                    <span class="service-hero-metric-label">Journals</span>
-                                </div>
-                                <div class="service-hero-metric">
-                                    <span class="service-hero-metric-number">1</span>
-                                    <span class="service-hero-metric-label">Community Role</span>
-                                </div>
-                            </div>
-                        </div>
+            <header class="cinema-chapter">
+                <img class="cinema-chapter-image" src="assets/img/backgrounds/ntu-hive-01.jpg" width="1920" height="1371" alt="" fetchpriority="high" decoding="async">
+                <div class="cinema-chapter-shade" aria-hidden="true"></div>
+                <div class="cinema-grain" aria-hidden="true"></div>
+                <div class="container cinema-chapter-content">
+                    <p class="cinema-chapter-location">Academic and Community Service</p>
+                    <h1>Service</h1>
+                    <p class="cinema-chapter-subtitle">Reviewing for leading AI and computer vision conferences and journals, and contributing to tools and communities that support scholarly collaboration.</p>
+                </div>
+                <div class="container cinema-chapter-credit">The Hive, NTU &copy; Supanut Arunoprayote / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> / Monochrome crop</div>
+            </header>
+            <div class="container service-metrics-strip">
+                <div class="service-hero-metrics" role="group" aria-label="Service highlights">
+                    <div class="service-hero-metric">
+                        <span class="service-hero-metric-number">2024</span>
+                        <span class="service-hero-metric-label">Reviewing Since</span>
+                    </div>
+                    <div class="service-hero-metric">
+                        <span class="service-hero-metric-number">7</span>
+                        <span class="service-hero-metric-label">Conferences</span>
+                    </div>
+                    <div class="service-hero-metric">
+                        <span class="service-hero-metric-number">2</span>
+                        <span class="service-hero-metric-label">Journals</span>
+                    </div>
+                    <div class="service-hero-metric">
+                        <span class="service-hero-metric-number">1</span>
+                        <span class="service-hero-metric-label">Community Role</span>
                     </div>
                 </div>
-            </section>
-            <!-- End of Service Hero -->
+            </div>
 
             <!-- Academic Service -->
             <section id="academic-services" class="service-page-section" aria-label="Academic services">
                 <div class="container">
                     <div class="row align-items-start">
                         <div class="col-lg-4 mb-5 mb-lg-0">
-                            <div class="service-section-intro">
+                            <div class="service-section-intro" data-cinema-reveal>
                                 <span class="service-section-kicker">Academic Services</span>
                                 <h2>Reviewer</h2>
                                 <p>
@@ -147,7 +144,7 @@
                             </div>
                         </div>
                         <div class="col-lg-8">
-                            <div class="service-feature-panel service-feature-panel--academic">
+                            <div class="service-feature-panel service-feature-panel--academic" data-cinema-reveal>
                                 <div class="service-feature-header">
                                     <div class="service-feature-icon">
                                         <i class="fas fa-user-check"></i>
@@ -195,7 +192,7 @@
                                 </div>
                             </div>
 
-                            <div class="service-feature-panel service-feature-panel--journal mt-4">
+                            <div class="service-feature-panel service-feature-panel--journal mt-4" data-cinema-reveal>
                                 <div class="service-feature-header">
                                     <div class="service-feature-icon service-feature-icon--journal">
                                         <i class="fas fa-book-open"></i>
@@ -231,7 +228,7 @@
                 <div class="container">
                     <div class="row align-items-center">
                         <div class="col-lg-7 order-2 order-lg-1">
-                            <div class="service-feature-panel service-feature-panel--community">
+                            <div class="service-feature-panel service-feature-panel--community" data-cinema-reveal>
                                 <div class="service-feature-header">
                                     <div class="service-feature-icon service-feature-icon--dark">
                                         <i class="fas fa-users"></i>
@@ -262,7 +259,7 @@
                             </div>
                         </div>
                         <div class="col-lg-5 order-1 order-lg-2 mb-5 mb-lg-0">
-                            <div class="service-section-intro service-section-intro--right">
+                            <div class="service-section-intro service-section-intro--right" data-cinema-reveal>
                                 <span class="service-section-kicker">Community Service</span>
                                 <h2>Supporting Better Research Collaboration</h2>
                                 <p>
@@ -433,5 +430,6 @@
         <!-- Theme Javascripts -->
         <script src="assets/js/theme.js"></script>
         <script src="assets/js/custom-enhancements.js?v=20260928"></script>
+        <script src="assets/js/cinema.js?v=20261201" defer></script>
     </body>
 </html>
