@@ -66,28 +66,6 @@
   padding-bottom: 30px;
 }
 
-.cinema-hero-role {
-  display: flex;
-  align-items: center;
-  gap: .9rem;
-  margin: 0 0 22px;
-  color: #e1e1e1;
-  font: 500 .86rem/1.4 var(--cinema-mono);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-
-.cinema-hero-role::before {
-  content: "";
-  width: 34px;
-  height: 1px;
-  background: currentColor;
-}
-
-.cinema-hero-role span {
-  color: #a0a0a0;
-}
-
 .cinema-hero h1 {
   width: fit-content;
   margin: 0 0 29px;
@@ -138,6 +116,15 @@
 
 .cinema-hero-actions .cinema-button {
   min-width: 120px;
+}
+
+.cinema-hero-statement {
+  display: grid;
+  gap: .25rem;
+  margin: 1rem 0 0;
+  color: #e7e7e7;
+  font-size: 1rem;
+  line-height: 1.55;
 }
 
 .cinema-hero-bottom {
@@ -250,6 +237,7 @@
 
   .cinema-site .cinema-hero-interests { animation-delay: .18s !important; }
   .cinema-site .cinema-hero-actions { animation-delay: .26s !important; }
+  .cinema-site .cinema-hero-statement { animation-delay: .3s !important; }
   .cinema-site .cinema-hero-bottom { animation-delay: .34s !important; }
 }
 
@@ -343,6 +331,13 @@
 
 .cinema-home .about-bio p {
   font-size: 1rem;
+}
+
+.cinema-home .contact-note {
+  color: #ff626b;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.55;
 }
 
 .cinema-home .about-bio a {
@@ -495,16 +490,6 @@
 
   .cinema-hero-primary {
     padding-bottom: 29px;
-  }
-
-  .cinema-hero-role {
-    margin-bottom: 13px;
-    font-size: .78rem;
-    letter-spacing: .1em;
-  }
-
-  .cinema-hero-role::before {
-    width: 22px;
   }
 
   .cinema-hero h1 {
