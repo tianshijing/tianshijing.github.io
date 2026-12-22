@@ -389,6 +389,27 @@
   max-height: 100%;
 }
 
+.cinema-home .career-entry--upcoming {
+  --cinema-ink: #a5a5a5;
+  --cinema-muted: #909090;
+}
+
+.cinema-home .career-entry--upcoming,
+.cinema-home .career-entry--upcoming + .career-entry {
+  border-top: 1px dashed #555;
+}
+
+.cinema-home .career-status {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 2px 6px;
+  border: 1px solid #555;
+  border-radius: 3px;
+  color: var(--cinema-ink);
+  font: 12px/1.25 var(--cinema-mono);
+  vertical-align: middle;
+}
+
 .cinema-home .news-item,
 .cinema-home .news-body,
 .cinema-home .news-header:hover,

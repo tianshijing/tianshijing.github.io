@@ -20,6 +20,7 @@ Added on 2026-09-28. Original color assets are displayed with their proportions 
   - Source: www.alibabagroup.com.
   - Original PNG: https://ali-home-data.oss-cn-hangzhou.aliyuncs.com/ecms-files/886024452/227dd295-99df-4f13-86b8-767b17c69c04.png (`alibaba.png`)
 - NTU, CUHK and Shanghai AI Lab reuse the existing local logo assets.
+- Princeton University shield: https://commons.wikimedia.org/wiki/File:Princeton_seal.svg (`princeton-shield.svg`)
 
 # MiniMax
 
